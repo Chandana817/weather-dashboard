@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero | Premium Weather Dashboard</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="dark-theme">
+    <div class="dashboard-container">
+        
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-bolt"></i>
+                <span>AeroWeather</span>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="city-search" placeholder="Search city or country..." autocomplete="off">
+                    <button id="location-btn" class="icon-btn" title="Use Current Location">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </button>
+                </div>
+                <div id="search-error" class="error-message hidden">City not found. Please try again.</div>
+            </div>
+
+            <div class="recent-searches">
+                <h3>Recent Locations</h3>
+                <ul id="recent-cities-list">
+                    </ul>
+            </div>
+
+            <div class="settings-section">
+                <div class="toggle-container">
+                    <span>°C</span>
+                    <label class="switch">
+                        <input type="checkbox" id="unit-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>°F</span>
+                </div>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="current-date-time">
+                    <h2 id="current-date">--</h2>
+                    <p id="current-time">--:--</p>
+                </div>
+            </header>
+
+            <div id="loading-screen" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div class="dashboard-grid">
+                
+                <section class="current-weather glass-panel">
+                    <div class="location-header">
+                        <h1 id="city-name">--</h1>
+                        <span id="country-badge" class="badge">--</span>
+                    </div>
+                    <div class="weather-main">
+                        <img id="weather-icon" src="" alt="Weather Icon" class="main-icon hidden">
+                        <div class="temp-display">
+                            <h2 id="current-temp">--°</h2>
+                            <p>Feels like <span id="feels-like">--°</span></p>
+                        </div>
+                    </div>
+                    <div class="weather-description">
+                        <h3 id="weather-condition">--</h3>
+                    </div>
+                </section>
+
+                <section class="weather-highlights glass-panel">
+                    <h3>Today's Highlights</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <p class="metric-title">Wind Status</p>
+                            <h4 id="wind-speed">-- <span class="unit">km/h</span></h4>
+                            <p class="metric-sub"><i class="fa-solid fa-location-arrow"></i> <span id="wind-direction">--</span></p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-title">Humidity</p>
+                            <h4 id="humidity">-- <span class="unit">%</span></h4>
+                            <div class="progress-bar">
+                                <div id="humidity-bar" class="progress"></div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-title">Visibility</p>
+                            <h4 id="visibility">-- <span class="unit">km</span></h4>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-title">Pressure</p>
+                            <h4 id="pressure">-- <span class="unit">hPa</span></h4>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-title">Sunrise & Sunset</p>
+                            <div class="sun-times">
+                                <p><i class="fa-solid fa-arrow-up"></i> <span id="sunrise-time">--:--</span></p>
+                                <p><i class="fa-solid fa-arrow-down"></i> <span id="sunset-time">--:--</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="forecast-chart glass-panel">
+                    <h3>24-Hour Temperature Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="weekly-forecast glass-panel">
+                    <h3>5-Day Forecast</h3>
+                    <div id="forecast-container" class="forecast-list">
+                        </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/forecast.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

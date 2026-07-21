@@ -1,0 +1,132 @@
+
+@media (max-width: 1200px) {
+    .dashboard-container {
+        width: 98%;
+    }
+    
+    .sidebar {
+        width: 260px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .dashboard-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 15px;
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .logo {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .search-section {
+        flex: 1 1 300px;
+    }
+
+    .settings-section {
+        flex: 0 1 auto;
+        border-top: none;
+        padding-top: 0;
+        gap: 20px;
+    }
+
+    .recent-searches {
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    #recent-cities-list {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    
+    #recent-cities-list li {
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Devices & Small Tablets */
+@media (max-width: 768px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .search-section {
+        width: 100%;
+    }
+
+    .settings-section {
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--panel-border);
+        padding-top: 15px;
+    }
+
+    .weather-main {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .location-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .temp-display h2 {
+        font-size: 3.5rem;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .temp-display h2 {
+        font-size: 3rem;
+    }
+    
+    .chart-container {
+        height: 150px;
+    }
+    
+    .forecast-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
